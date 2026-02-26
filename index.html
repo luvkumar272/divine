@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Guide – Explore Local Tourist Places in India</title>
+  <meta name="description" content="Discover the most beautiful local tourist places in India. Explore Taj Mahal, Kerala Backwaters, Golden Temple, and more with Your Guide." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <span class="brand-icon">🇮🇳</span>
+        <span class="brand-text">Your<span class="brand-accent">Guide</span></span>
+      </div>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#destinations" class="nav-link">Destinations</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger" aria-label="Toggle menu" role="button" tabindex="0">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="hero-particles" id="heroParticles"></div>
+    <div class="hero-content">
+      <div class="hero-badge">✨ Incredible India</div>
+      <h1 class="hero-title">Welcome to <span class="hero-highlight">Your Guide</span></h1>
+      <p class="hero-subtitle">Discover the Most Beautiful Local Tourist Places in India</p>
+      <div class="hero-search">
+        <div class="search-wrapper">
+          <i class="fas fa-search search-icon"></i>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search destinations, states..."
+            aria-label="Search tourist places"
+          />
+          <button class="search-btn" id="searchBtn">Search</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">8+</span><span class="stat-label">Destinations</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">28</span><span class="stat-label">States</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Memories</span></div>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <span>Scroll Down</span>
+      <div class="scroll-arrow"><i class="fas fa-chevron-down"></i></div>
+    </div>
+  </section>
+
+  <!-- ===== DESTINATIONS SECTION ===== -->
+  <section class="destinations" id="destinations">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Explore India</span>
+        <h2 class="section-title">Top Tourist <span class="accent">Destinations</span></h2>
+        <p class="section-subtitle">From the Himalayas to the backwaters — India has something for every traveller</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-search">
+          <i class="fas fa-search"></i>
+          <input type="text" id="filterSearch" placeholder="Filter destinations..." aria-label="Filter destinations" />
+        </div>
+        <select id="stateFilter" class="state-filter" aria-label="Filter by state">
+          <option value="">All States</option>
+          <option value="Uttar Pradesh">Uttar Pradesh</option>
+          <option value="Rajasthan">Rajasthan</option>
+          <option value="Maharashtra">Maharashtra</option>
+          <option value="Kerala">Kerala</option>
+          <option value="Punjab">Punjab</option>
+          <option value="Delhi">Delhi</option>
+          <option value="Telangana">Telangana</option>
+          <option value="Karnataka">Karnataka</option>
+        </select>
+        <button class="reset-btn" id="resetBtn"><i class="fas fa-rotate-left"></i> Reset</button>
+      </div>
+
+      <div class="no-results" id="noResults">
+        <i class="fas fa-map-location-dot"></i>
+        <p>No destinations found. Try a different search.</p>
+        <button class="reset-btn" onclick="resetFilters()">Show All</button>
+      </div>
+
+      <div class="cards-grid" id="cardsGrid">
+
+        <!-- Card 1: Taj Mahal -->
+        <div class="card" data-name="taj mahal" data-state="Uttar Pradesh">
+          <div class="card-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=600&q=80"
+              alt="Taj Mahal, Agra"
+              class="card-img"
+              loading="lazy"
+            />
+            <div class="card-badge">Uttar Pradesh</div>
+            <div class="card-overlay-icon"><i class="fas fa-monument"></i></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Taj Mahal</h3>
+            <p class="card-desc">A symbol of eternal love, the Taj Mahal is a breathtaking white marble mausoleum built by Emperor Shah Jahan. A UNESCO World Heritage Site and one of the Seven Wonders of the World.</p>
+            <div class="card-footer">
+              <span class="card-location"><i class="fas fa-map-pin"></i> Agra, UP</span>
+              <button class="view-btn" onclick="openModal('taj-mahal')">View Details</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Jaipur City Palace -->
+        <div class="card" data-name="jaipur city palace" data-state="Rajasthan">
+          <div class="card-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1599661046289-e31897846e41?w=600&q=80"
+              alt="Jaipur City Palace, Rajasthan"
+              class="card-img"
+              loading="lazy"
+            />
+            <div class="card-badge">Rajasthan</div>
+            <div class="card-overlay-icon"><i class="fas fa-crown"></i></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Jaipur City Palace</h3>
+            <p class="card-desc">A stunning royal complex in the heart of the Pink City, blending Rajput, Mughal and European architectural styles. Its ornate courtyards, museums and gardens are truly mesmerizing.</p>
+            <div class="card-footer">
+              <span class="card-location"><i class="fas fa-map-pin"></i> Jaipur, RJ</span>
+              <button class="view-btn" onclick="openModal('jaipur')">View Details</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Gateway of India -->
+        <div class="card" data-name="gateway of india" data-state="Maharashtra">
+          <div class="card-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=600&q=80"
+              alt="Gateway of India, Mumbai"
+              class="card-img"
+              loading="lazy"
+            />
+            <div class="card-badge">Maharashtra</div>
+            <div class="card-overlay-icon"><i class="fas fa-archway"></i></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Gateway of India</h3>
+            <p class="card-desc">Mumbai's iconic 26-metre basalt arch stands proudly on the Arabian Sea waterfront. Built in 1924, it is the city's most celebrated landmark and a hub of vibrant street culture.</p>
+            <div class="card-footer">
+              <span class="card-location"><i class="fas fa-map-pin"></i> Mumbai, MH</span>
+              <button class="view-btn" onclick="openModal('gateway')">View Details</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Kerala Backwaters -->
+        <div class="card" data-name="kerala backwaters" data-state="Kerala">
+          <div class="card-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=600&q=80"
+              alt="Kerala Backwaters"
+              class="card-img"
+              loading="lazy"
+            />
+            <div class="card-badge">Kerala</div>
+            <div class="card-overlay-icon"><i class="fas fa-water"></i></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Kerala Backwaters</h3>
+            <p class="card-desc">A serene network of lagoons, lakes, and canals stretching along the coast. Cruise on a traditional houseboat through lush paddy fields and coconut groves for an unmatched experience.</p>
+            <div class="card-footer">
+              <span class="card-location"><i class="fas fa-map-pin"></i> Alleppey, KL</span>
+              <button class="view-btn" onclick="openModal('kerala')">View Details</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5: Golden Temple -->
+        <div class="card" data-name="golden temple" data-state="Punjab">
+          <div class="card-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=600&q=80"
+              alt="Golden Temple, Amritsar"
+              class="card-img"
+              loading="lazy"
+            />
+            <div class="card-badge">Punjab</div>
+            <div class="card-overlay-icon"><i class="fas fa-place-of-worship"></i></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Golden Temple</h3>
+            <p class="card-desc">Harmandir Sahib, the holiest shrine of Sikhism, gleams in pure gold and sits serenely in the sacred Amrit Sarovar. Its reflection on the holy lake creates a sight of divine beauty.</p>
+            <div class="card-footer">
+              <span class="card-location"><i class="fas fa-map-pin"></i> Amritsar, PB</span>
+              <button class="view-btn" onclick="openModal('golden-temple')">View Details</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6: Qutub Minar -->
+        <div class="card" data-name="qutub minar" data-state="Delhi">
+          <div class="card-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1548013146-72479768bada?w=600&q=80"
+              alt="Qutub Minar, Delhi"
+              class="card-img"
+              loading="lazy"
+            />
+            <div class="card-badge">Delhi</div>
+            <div class="card-overlay-icon"><i class="fas fa-tower-observation"></i></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Qutub Minar</h3>
+            <p class="card-desc">Standing 73 metres tall, the Qutub Minar is the world's tallest brick minaret, built by Qutb ud-Din Aibak in 1193 AD. Its intricate red sandstone carvings are architectural marvels.</p>
+            <div class="card-footer">
+              <span class="card-location"><i class="fas fa-map-pin"></i> New Delhi, DL</span>
+              <button class="view-btn" onclick="openModal('qutub')">View Details</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 7: Charminar -->
+        <div class="card" data-name="charminar" data-state="Telangana">
+          <div class="card-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1626011711916-5b891b2c548e?w=600&q=80"
+              alt="Charminar, Hyderabad"
+              class="card-img"
+              loading="lazy"
+            />
+            <div class="card-badge">Telangana</div>
+            <div class="card-overlay-icon"><i class="fas fa-landmark"></i></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Charminar</h3>
+            <p class="card-desc">Hyderabad's iconic 16th-century monument with four grand minarets towers above the Old City bazaars. Built in 1591, it is a masterpiece of Indo-Islamic architecture and a symbol of the city.</p>
+            <div class="card-footer">
+              <span class="card-location"><i class="fas fa-map-pin"></i> Hyderabad, TS</span>
+              <button class="view-btn" onclick="openModal('charminar')">View Details</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 8: Hampi -->
+        <div class="card" data-name="hampi" data-state="Karnataka">
+          <div class="card-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1590766940554-7d1f5ac6fcf2?w=600&q=80"
+              alt="Hampi, Karnataka"
+              class="card-img"
+              loading="lazy"
+            />
+            <div class="card-badge">Karnataka</div>
+            <div class="card-overlay-icon"><i class="fas fa-chess-rook"></i></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Hampi</h3>
+            <p class="card-desc">The spectacular ruins of the ancient Vijayanagara Empire spread across surreal boulder-strewn landscapes. Hampi's 500-year-old temples, elephant stables and market streets tell an epic story.</p>
+            <div class="card-footer">
+              <span class="card-location"><i class="fas fa-map-pin"></i> Hospete, KA</span>
+              <button class="view-btn" onclick="openModal('hampi')">View Details</button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /cards-grid -->
+    </div>
+  </section>
+
+  <!-- ===== DESTINATION MODAL ===== -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" aria-label="Close modal"><i class="fas fa-xmark"></i></button>
+      <div class="modal-img-wrap">
+        <img id="modalImg" src="" alt="" class="modal-img" />
+        <div class="modal-img-badge" id="modalBadge"></div>
+      </div>
+      <div class="modal-content">
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <div class="modal-meta">
+          <span id="modalLocation"><i class="fas fa-map-pin"></i></span>
+          <span id="modalCategory"><i class="fas fa-tag"></i></span>
+          <span id="modalBestTime"><i class="fas fa-calendar"></i></span>
+        </div>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-highlights" id="modalHighlights"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Who We Are</span>
+        <h2 class="section-title">About <span class="accent">Indian Tourism</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p class="about-lead">India is a land of extraordinary diversity — a colourful tapestry of cultures, traditions, landscapes and histories that stretches from the snow-capped Himalayas to the sun-kissed beaches of Goa.</p>
+          <p>From the spiritual ghats of Varanasi to the desert dunes of Rajasthan, from the tropical forests of the Northeast to the tech-savvy streets of Bengaluru — every corner of India offers a unique and unforgettable experience.</p>
+          <p><strong>Your Guide</strong> is your trusted travel companion, helping you explore the wonders of Incredible India. Whether you are a history enthusiast, an adventure seeker, a spiritual pilgrim or simply a foodie — India has something just for you.</p>
+          <div class="about-cta">
+            <a href="#destinations" class="btn-primary">Explore Destinations</a>
+            <a href="#contact" class="btn-outline">Get In Touch</a>
+          </div>
+        </div>
+        <div class="about-features">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-map-location-dot"></i></div>
+            <h4>28 States</h4>
+            <p>Explore incredible destinations across every state and union territory in India.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-camera"></i></div>
+            <h4>Rich Heritage</h4>
+            <p>Over 40 UNESCO World Heritage Sites, ancient temples, forts and palaces await you.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-utensils"></i></div>
+            <h4>Diverse Cuisine</h4>
+            <p>From spicy street food to royal thalis, India's culinary journey is an adventure in itself.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-heart"></i></div>
+            <h4>Warm Hospitality</h4>
+            <p>"Atithi Devo Bhava" — Guest is God. Experience unmatched warmth everywhere you travel.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Get In Touch</span>
+        <h2 class="section-title">Contact <span class="accent">Us</span></h2>
+        <p class="section-subtitle">Have a question or want to plan your next trip? We'd love to hear from you!</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="fas fa-location-dot"></i></div>
+            <div>
+              <h4>Our Office</h4>
+              <p>123 Tourism Street, New Delhi – 110001, India</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <h4>Email Us</h4>
+              <p>hello@yourguide.in</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <h4>Call Us</h4>
+              <p>+91 98765 43210</p>
+            </div>
+          </div>
+          <div class="contact-social">
+            <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="nameInput">Full Name <span class="required">*</span></label>
+            <div class="input-wrap">
+              <i class="fas fa-user input-icon"></i>
+              <input type="text" id="nameInput" placeholder="Enter your full name" autocomplete="name" />
+            </div>
+            <span class="form-error" id="nameError"></span>
+          </div>
+          <div class="form-group">
+            <label for="emailInput">Email Address <span class="required">*</span></label>
+            <div class="input-wrap">
+              <i class="fas fa-envelope input-icon"></i>
+              <input type="email" id="emailInput" placeholder="Enter your email address" autocomplete="email" />
+            </div>
+            <span class="form-error" id="emailError"></span>
+          </div>
+          <div class="form-group">
+            <label for="messageInput">Message <span class="required">*</span></label>
+            <div class="input-wrap textarea-wrap">
+              <i class="fas fa-message input-icon textarea-icon"></i>
+              <textarea id="messageInput" rows="5" placeholder="Write your message here..."></textarea>
+            </div>
+            <span class="form-error" id="messageError"></span>
+          </div>
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <span class="btn-text">Send Message</span>
+            <i class="fas fa-paper-plane"></i>
+          </button>
+          <div class="form-success" id="formSuccess">
+            <i class="fas fa-circle-check"></i>
+            <span>Thank you! Your message has been sent successfully. We'll get back to you soon. 🙏</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container footer-grid">
+        <div class="footer-brand-col">
+          <div class="footer-brand">
+            <span>🇮🇳</span>
+            <span>Your<span class="brand-accent">Guide</span></span>
+          </div>
+          <p class="footer-tagline">Your trusted companion to explore the wonders of Incredible India.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+          </div>
+        </div>
+        <div class="footer-links-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-col">
+          <h5>Popular Destinations</h5>
+          <ul>
+            <li><a href="#destinations">Taj Mahal</a></li>
+            <li><a href="#destinations">Kerala Backwaters</a></li>
+            <li><a href="#destinations">Golden Temple</a></li>
+            <li><a href="#destinations">Hampi</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-col">
+          <h5>Contact</h5>
+          <ul class="footer-contact-list">
+            <li><i class="fas fa-location-dot"></i> New Delhi – 110001, India</li>
+            <li><i class="fas fa-envelope"></i> hello@yourguide.in</li>
+            <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Your Guide | Made with <span class="heart">❤️</span> in India</p>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
